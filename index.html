@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auravenus Care — 2% Salicylic Acid + Peptide Anti-Acne Face Serum</title>
+  <title>Auravenus Care — 2% Salicylic Acid Advanced Anti-Acne Serum</title>
   <style>
     :root {
-      --bg: #faf8f5;
+      --bg: #fbf8f4;
       --surface: #ffffff;
-      --surface-soft: #f2ede6;
-      --ink: #1b1d1c;
-      --muted: #585e5a;
-      --accent: #1f4d3e;
-      --accent-2: #b67d56;
-      --border: #e3ddd4;
+      --surface-warm: #f6efe6;
+      --ink: #1e201f;
+      --muted: #595f5b;
+      --accent: #c85a28;
+      --accent-dark: #1d493b;
+      --accent-soft: #fdeee6;
+      --border: #e6dfd5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -21,337 +22,506 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    img { max-width: 100%; height: auto; display: block; border-radius: 10px; }
+    img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
     header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
-    .nav-wrap {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
       gap: 16px;
+      padding: 14px 0;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.5px; }
-    .brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; color: var(--muted); }
-    nav a:hover { color: var(--ink); }
+    .brand-link {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.6px;
+      color: var(--accent-dark);
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--accent); }
+
     .btn {
       display: inline-block;
       background: var(--accent);
       color: #fff;
       padding: 11px 20px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: none;
       cursor: pointer;
     }
+    .btn:hover { opacity: 0.94; }
+    .btn-dark { background: var(--accent-dark); }
     .btn-outline {
       background: transparent;
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent-dark);
     }
 
-    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
-    h1 { font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.2; margin-bottom: 14px; }
-    h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 16px; }
-    h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    section { padding: 58px 0; border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); line-height: 1.18; margin: 12px 0; }
+    h2 { font-size: clamp(1.45rem, 2.6vw, 2.05rem); line-height: 1.25; margin-bottom: 14px; }
+    h3 { font-size: 1.14rem; margin-bottom: 8px; }
     p { color: var(--muted); margin-bottom: 12px; }
 
-    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; }
-    .price-box {
-      background: var(--surface-soft);
-      padding: 16px;
-      border-radius: 10px;
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+    .price-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
       margin: 16px 0;
       display: flex;
       align-items: baseline;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .price-now { font-size: 1.75rem; font-weight: 700; color: var(--accent); }
+    .price-now { font-size: 1.8rem; font-weight: 800; color: var(--accent-dark); }
     .price-mrp { text-decoration: line-through; color: var(--muted); }
-    .badge {
-      background: #e6f2ed;
-      color: var(--accent);
+    .save-tag {
+      background: #e5f2ec;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
     }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .cta-group { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
     }
     .card img { margin-bottom: 12px; width: 100%; object-fit: cover; }
 
-    .badges-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
+    .feature-bullets {
+      list-style: disc;
+      padding-left: 20px;
+      margin-top: 8px;
     }
+    .feature-bullets li {
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .feature-bullets strong { color: var(--ink); }
 
-    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
-    th { background: var(--surface-soft); width: 35%; }
+    .story-banner {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
 
     .inci-box {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 18px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--ink);
+      margin-bottom: 24px;
     }
 
-    .bag-bar {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.94rem;
+      vertical-align: top;
+    }
+    th { background: var(--surface-warm); width: 32%; color: var(--ink); }
+    td { color: var(--muted); }
+
+    .nano-box {
+      background: linear-gradient(135deg, #f5efe7, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .bag-widget {
       position: fixed;
-      bottom: 16px;
       right: 16px;
-      background: var(--ink);
+      bottom: 16px;
+      background: var(--accent-dark);
       color: #fff;
       padding: 12px 18px;
       border-radius: 999px;
       font-size: 0.9rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-      z-index: 30;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      z-index: 40;
     }
 
-    footer { background: var(--surface); padding: 36px 0; font-size: 0.9rem; color: var(--muted); }
+    footer {
+      background: var(--surface);
+      padding: 36px 0 84px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="container nav-wrap">
-      <a class="brand" href="#">
-        <img src="logo.png" alt="Auravenus Care Logo" />
-        <span>AURAVENUS CARE</span>
-      </a>
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top">AURAVENUS CARE</a>
       <nav>
-        <a href="#benefits">Benefits</a>
-        <a href="#science">Science &amp; INCI</a>
-        <a href="#routine">AM/PM Use</a>
+        <a href="#featured">Featured Serum</a>
+        <a href="#benefits">Benefits &amp; Support</a>
+        <a href="#science">Clinical &amp; Ingredients</a>
+        <a href="#routine">How to Use</a>
         <a href="#story">Founder Story</a>
-        <a href="#reviews">Reviews</a>
+        <a href="#reviews">Results &amp; Reviews</a>
+        <a href="#future-lab">Nano Lab Roadmap</a>
       </nav>
       <a class="btn" href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">Buy on Amazon — ₹479</a>
     </div>
   </header>
 
-  <section id="buy">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">4.8★ Rated on Amazon • 25% OFF</span>
-        <h1>2% Salicylic Acid + Peptide Anti-Acne Face Serum</h1>
-        <p>Targeted pore clarification and barrier-supportive peptide care crafted for acne-prone skin.</p>
+  <main id="top">
+    <section id="featured">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Current Flagship Release • 4.8★ on Amazon</span>
+          <h1>AuraVenus Care 2% Salicylic Acid Advanced Anti-Acne Serum</h1>
+          <p>Formulated with 2% Salicylic Acid (BHA) to clean out dirt, extra oil, and impurities stuck deep inside pores, paired with Niacinamide for oil control, Tripeptide-1 for skin repair, and Korean botanical extracts inspired by Korean skin science. Net Qty: 30 ml (All Gender • Unscented).</p>
 
-        <div class="price-box">
-          <span class="price-now">₹479</span>
-          <span class="price-mrp">MRP ₹639</span>
-          <span class="badge">25% OFF</span>
+          <div class="price-card">
+            <span class="price-now">₹479</span>
+            <span class="price-mrp">MRP ₹639</span>
+            <span class="save-tag">25% OFF</span>
+          </div>
+
+          <div class="cta-group">
+            <button class="btn btn-dark" type="button" onclick="addToBag()">Add Serum to Bag</button>
+            <a class="btn" href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">Order on Amazon</a>
+            <a class="btn btn-outline" href="#science">Ingredients &amp; Specs</a>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">2% Salicylic Acid (BHA)</span>
+            <span class="chip">Niacinamide &amp; Tripeptide-1</span>
+            <span class="chip">Korean Botanicals</span>
+            <span class="chip">Unscented • 30 ml</span>
+          </div>
         </div>
 
-        <div class="cta-row">
-          <button class="btn" type="button" onclick="addToBag()">Add to Order Bag</button>
-          <a class="btn btn-outline" href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">Buy on Amazon</a>
-        </div>
-
-        <div class="badges-row">
-          <span class="pill">2% BHA Salicylic Acid</span>
-          <span class="pill">Acne-Calming Peptides</span>
-          <span class="pill">Clean Formulation</span>
+        <div>
+          <img src="WhatsApp Image 2026-12-08 at 2.52.51 PM (1).jpeg" alt="AuraVenus Care 2% Salicylic Acid + Peptide Advanced Anti Acne Face Serum key features" />
         </div>
       </div>
+    </section>
 
-      <div>
-        <img src="product-main.jpg" alt="Auravenus Care 2% Salicylic Acid + Peptide Anti-Acne Face Serum" />
-      </div>
-    </div>
-  </section>
+    <section id="benefits">
+      <div class="container">
+        <span class="eyebrow">Targeted Action</span>
+        <h2>Why Choose AuraVenus Care &amp; How It Supports Your Skin</h2>
+        <p>Designed for acne-prone, oily, combination, dry, normal, and all skin types across face, neck, forehead, cheek, chin, and nose.</p>
 
-  <section id="benefits">
-    <div class="container">
-      <h2>Key Benefits &amp; Features</h2>
-      <div class="grid-3">
-        <div class="card">
-          <img src="benefits.jpg" alt="Targeted anti-acne benefits" />
-          <h3>Pore Clearing &amp; Breakout Control</h3>
-          <p>Helps clear excess sebum and dead skin buildup inside pores to reduce recurring blemishes.</p>
+        <div class="grid-2" style="margin-bottom: 22px;">
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.26.52 PM.jpeg" alt="Why Choose Auravenus Care active ingredients guide" />
+            <h3>Core Actives Breakdown</h3>
+            <p><strong>Salicylic Acid (2%):</strong> Deep pore cleansing &amp; acne control.<br />
+               <strong>Niacinamide:</strong> Oil regulation &amp; fading post-acne marks.<br />
+               <strong>Tripeptide-1:</strong> Skin repair &amp; texture smoothing.<br />
+               <strong>Centella Asiatica (Cica):</strong> Calming &amp; redness reduction.<br />
+               <strong>Panthenol:</strong> Barrier repair &amp; soothing.</p>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.26.36 PM.jpeg" alt="How it supports your skin checklist" />
+            <h3>How It Supports Your Skin</h3>
+            <p>Helps control acne; helps clear pores &amp; reduce blackheads and whiteheads; helps regulate excess oil; gently exfoliates dead skin cells; and helps reduce redness &amp; soothe skin.</p>
+          </div>
         </div>
-        <div class="card">
-          <img src="results.jpg" alt="Visible skin clarity progression" />
-          <h3>Smoother Texture &amp; Tone</h3>
-          <p>Supports calmer-looking skin texture and post-blemish recovery with consistent use.</p>
-        </div>
-        <div class="card">
-          <img src="key-features.jpg" alt="Key formulation highlights" />
-          <h3>Balanced Hydration</h3>
-          <p>Pairs exfoliating BHA with peptides so skin feels supported rather than overly stripped.</p>
-        </div>
-      </div>
 
-      <div style="margin-top: 24px;">
-        <img src="formulated-clean.png" alt="Formulated Clean Badges" />
-      </div>
-    </div>
-  </section>
+        <div class="card" style="margin-bottom: 22px;">
+          <h3>About This Serum</h3>
+          <ul class="feature-bullets">
+            <li><strong>2% Salicylic Acid for Acne-Prone Skin:</strong> Formulated with 2% Salicylic Acid (BHA) to clean out dirt, extra oil, and impurities stuck deep inside pores, helping remove blackheads, heal active acne, and prevent new breakouts with regular use.</li>
+            <li><strong>Advanced Anti-Acne Formulation:</strong> Combines 2% Salicylic Acid with Niacinamide, Tripeptide-1, and botanical extracts so Niacinamide helps control excess oil and shine while Salicylic Acid clears clogged pores and Tripeptide-1 calms and smooths uneven texture.</li>
+            <li><strong>Post-Acne Calming &amp; Skin Recovery Complex:</strong> Enriched with Centella Asiatica, Green Tea, Willow Bark, Coffee Seed extracts, and Pinus Densiflora Leaf Extract inspired by Korean skin science to soothe irritated skin, calm redness, and speed up skin recovery.</li>
+            <li><strong>Hydration &amp; Skin Comfort Support:</strong> Formulated with Panthenol and Sodium Hyaluronate to support hydration and skin comfort for a smoother, more supple-looking complexion.</li>
+            <li><strong>Peptide-Enriched Formula for Skin Texture:</strong> Contains Tripeptide-1 along with skin-conditioning ingredients that help repair and strengthen the skin barrier, improve roughness, and leave skin looking smoother, firmer, and more refined.</li>
+            <li><strong>Dermatologically Tested &amp; Non-Irritant:</strong> Tested under dermatological control through a patch test on 26 healthy adults (13 men and 13 women aged 18–53).</li>
+          </ul>
+        </div>
 
-  <section id="science">
-    <div class="container">
-      <h2>Science, Clinical Proof &amp; Ingredients</h2>
-      <div class="grid-3" style="margin-bottom: 24px;">
-        <div class="card">
-          <img src="bha-science.png" alt="2% Salicylic Acid BHA science" />
-          <h3>How 2% BHA Works</h3>
-          <p>Oil-soluble salicylic acid penetrates congested pores to gently loosen buildup and smooth uneven texture.</p>
-        </div>
-        <div class="card">
-          <img src="clinical-proof.jpg" alt="Clinical testing and evaluation" />
-          <h3>Clinical &amp; Lab Validation</h3>
-          <p>Tested for skin compatibility and formulation stability across batches.</p>
-        </div>
-        <div class="card">
-          <img src="ingredients.jpg" alt="Key active ingredients" />
-          <h3>Actives + Peptides</h3>
-          <p>Combines 2% Salicylic Acid with peptides and soothing ingredients for balanced daily care.</p>
+        <div class="grid-2">
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.26.43 PM.jpeg" alt="Auravenus Care ingredient highlight with dropper bottle" />
+            <h3>Key Formulation Highlights</h3>
+            <p>Targets breakouts, excess oil, and uneven skin texture with a lightweight formula inspired by Korean skin science.</p>
+          </div>
+          <div class="card">
+            <img src="image_36be46.png" alt="Formulated for your skin clean standards" />
+            <h3>Formulated for Your Skin</h3>
+            <p>Dermatologically tested &amp; clinically tested; 0% alcohol-free, paraben-free, SLS-free, phthalates &amp; fragrance-free, vegan &amp; cruelty-free, silicone-free, petrolatum-free, and use before 6 months once opened.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid-3" style="margin-bottom: 28px;">
-        <div class="card">
-          <img src="lab-bottles.jpg" alt="Laboratory formulation bottles" />
-          <h3>Precision Batching</h3>
+    <section id="science">
+      <div class="container">
+        <span class="eyebrow">Evidence &amp; Transparency</span>
+        <h2>Science, Clinical Testing, Ingredients &amp; Specifications</h2>
+
+        <div class="grid-2" style="margin-bottom: 22px;">
+          <div class="card">
+            <img src="image_36c1aa.jpg" alt="2% Salicylic Acid BHA science and laboratory glassware" />
+            <h3>2% Salicylic Acid (Unclogs Pores → Removes Excess Oil → Helps Reduce Acne)</h3>
+            <p>Salicylic Acid is a BHA (Beta Hydroxy Acid) that penetrates into the pores to dissolve excess oil and dead skin cell buildup. It helps unclog pores, reduce blackheads and whiteheads, control excess sebum, and prevent new breakouts—keeping pores clearer and skin smoother, cleaner, and more refined with regular use.</p>
+          </div>
+          <div class="card">
+            <img src="image_36be81.jpg" alt="2% Salicylic Acid for acne-prone skin 26 human participants testing" />
+            <h3>In-Vivo Tested on 26 Human Participants</h3>
+            <p>Dermatologically tested and evaluated on 26 human participants (13 men and 13 women aged 18–53) to help clear pores and support healthier-looking skin.</p>
+          </div>
         </div>
-        <div class="card">
-          <img src="petri-dish.jpg" alt="Laboratory culture testing" />
-          <h3>Quality &amp; Purity Checks</h3>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.27.09 PM.jpeg" alt="Korean ingredients and main actives overview" />
+            <h3>Korean Ingredients &amp; Main Actives</h3>
+            <p><strong>Korean Ingredients:</strong> Centella (Cica), Red Pine (Pinus Densiflora), Rare Algae (Cladosiphon Okamuranus), Bergamot Leaf.<br />
+               <strong>Main Actives:</strong> 2% Salicylic Acid, Niacinamide, Tripeptide, Willow Bark.</p>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.26.52 PM (1).jpeg" alt="Mascot Spincontrol clinical testing report NCL 16957 B" />
+            <h3>Mascot Spincontrol Clinical Study</h3>
+            <p>Mascot Spincontrol test report on <em>Auravenus + Care Advanced Anti Acne Face Serum - NCL - 16957 B</em> (Study code D01-6Q20-NI-AL26, IS 4011:2018 3rd Revision; clinically tested, dermatologically tested, non-irritant).</p>
+          </div>
         </div>
-        <div class="card">
-          <img src="microscope.jpg" alt="Microscopic texture inspection" />
-          <h3>Microscopic Consistency</h3>
+
+        <div class="grid-3" style="margin-bottom: 28px;">
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.49 PM.jpeg" alt="Serum bottle with microscope and lab apparatus" />
+            <h3>Formulation &amp; Lab Checks</h3>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.48 PM (1).jpeg" alt="Serum bottle over glass petri dish in lab" />
+            <h3>Stability &amp; Quality Review</h3>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.48 PM.jpeg" alt="Serum bottles with laboratory flask" />
+            <h3>Batch Precision</h3>
+          </div>
+        </div>
+
+        <h3>Ingredients (INCI)</h3>
+        <div class="inci-box">
+          Aqua (Water), Butylene Glycol, Niacinamide, Salicylic Acid, Methyl Gluceth-20, Propylene Glycol, Camellia Sinensis Leaf Extract, Centella Asiatica Leaf Extract, Cladosiphon Okamuranus Extract, Salix Alba (Willow) Bark Extract, Coffea Arabica (Coffee) Seed Extract, Citrus Aurantium Bergamia (Bergamot) Leaf Extract, Pinus Densiflora Leaf Extract, Dextran, Tripeptide-1, Phenoxyethanol, Ethylhexylglycerin, 1,2-Hexanediol, Pentylene Glycol, Sodium Hyaluronate, Xanthan Gum, Hydroxyethyl Cellulose, Sclerotium Gum, Sodium Benzoate, Potassium sorbate, Lecithin, Panthenol, Decyl Glucoside, Pullulan, Silica, Sodium Hydroxide.
+        </div>
+
+        <h3>Features &amp; Specs</h3>
+        <table>
+          <tr><th>Product Name</th><td>AuraVenus Care 2% Salicylic Acid Advanced Anti Acne Serum for Acne &amp; Blackheads | Niacinamide for Oil Control &amp; Peptides for Skin Healing | Korean Tech | All Gender | 30 ml</td></tr>
+          <tr><th>Price &amp; Offer</th><td>₹479 (MRP ₹639 — 25% off)</td></tr>
+          <tr><th>Item Form &amp; Net Qty</th><td>Serum • 30 ml (1.01 fl. oz.)</td></tr>
+          <tr><th>Special Ingredients</th><td>2% Salicylic Acid, Niacinamide, Tripeptide-1, Korean Botanical Extracts, Panthenol, Sodium Hyaluronate</td></tr>
+          <tr><th>Skin Type</th><td>Acne Prone, All, Combination, Dry, Normal, Oily</td></tr>
+          <tr><th>Product Benefits</th><td>Anti-Acne, Controls Excess Oil, Gently Exfoliates Dead Skin, Reduces Blackheads, Unclogs Pores</td></tr>
+          <tr><th>Target Use Body Part</th><td>Cheek, Chin, Face, Forehead, Nose, Neck</td></tr>
+          <tr><th>Scent</th><td>Unscented</td></tr>
+          <tr><th>Amazon Rating &amp; Link</th><td>4.8★ on Amazon • <a href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">https://amzn.in/d/087zei3Q</a></td></tr>
+          <tr><th>Contact Email</th><td>contact@auravenuscares.com</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="routine">
+      <div class="container">
+        <span class="eyebrow">Daily Application</span>
+        <h2>How to Use &amp; Routine</h2>
+        <div class="grid-2">
+          <div class="card">
+            <img src="image_36c1e4.png" alt="How to use serum AM and PM routine guide" />
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.49 PM (1).jpeg" alt="Simple purposeful skincare routine" style="margin-bottom: 14px;" />
+            <h3>How to Use</h3>
+            <p>Apply a few drops of the serum to a face and neck. Gently massage until fully absorbed.</p>
+            <h3>AM &amp; PM</h3>
+            <p><strong>AM:</strong> Follow with broad-spectrum sunscreen.<br />
+               <strong>PM:</strong> For best results, use as part of your nighttime routine.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <h3>Complete INCI Ingredients List</h3>
-      <div class="inci-box" style="margin-bottom: 24px;">
-        Aqua, Salicylic Acid (2%), Propanediol, Glycerin, Niacinamide, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Panthenol, Allantoin, Xanthan Gum, Sodium Gluconate, Phenoxyethanol, Ethylhexylglycerin.
-      </div>
-
-      <h3>Product Specifications</h3>
-      <table>
-        <tr><th>Product Name</th><td>2% Salicylic Acid + Peptide Anti-Acne Face Serum</td></tr>
-        <tr><th>Brand</th><td>Auravenus Care</td></tr>
-        <tr><th>Selling Price</th><td>₹479 (MRP ₹639 — 25% off)</td></tr>
-        <tr><th>Key Actives</th><td>2% Salicylic Acid (BHA), Peptides</td></tr>
-        <tr><th>Skin Type</th><td>Acne-Prone, Oily, Combination Skin</td></tr>
-        <tr><th>Customer Rating</th><td>4.8★ on Amazon</td></tr>
-        <tr><th>Amazon Listing</th><td><a href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">View Product on Amazon</a></td></tr>
-        <tr><th>Support Email</th><td>contact@auravenuscares.com</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section id="routine">
-    <div class="container">
-      <h2>How to Use (AM / PM Routine)</h2>
-      <div class="grid-2">
-        <div class="card">
-          <img src="how-to-use.png" alt="Step-by-step serum application guide" />
+    <section id="story">
+      <div class="container">
+        <span class="eyebrow">Our Origin</span>
+        <h2>Auravenus Care Is More Than a Skincare Brand</h2>
+        <div class="story-banner">
+          <p><strong>It started with a skin problem that lasted for 9 years:</strong> Because sometimes, the reason you build something is the problem you once wished someone could solve for you. Combining personal experience with a background in <strong>Pharmaceutics</strong>, our founder chose to look beyond the surface toward evidence-based ingredients, real skin concerns, and purpose-driven skincare—starting with our current flagship serum and expanding into innovative <strong>nanotechnology-based</strong> skincare in the future.</p>
         </div>
-        <div class="card">
-          <img src="routine-story.jpg" alt="Daily skincare routine" style="margin-bottom: 16px;" />
-          <h3>AM (Morning) Routine</h3>
-          <p>1. Cleanse with a gentle face wash and pat dry.<br />
-             2. Apply 2–3 drops of serum evenly on clean skin (avoiding eyes and lips).<br />
-             3. Follow with a lightweight moisturizer and broad-spectrum sunscreen.</p>
-          <h3 style="margin-top: 14px;">PM (Evening) Routine</h3>
-          <p>1. Cleanse thoroughly after the day.<br />
-             2. Apply 2–3 drops of serum on dry skin.<br />
-             3. Seal with a barrier-friendly moisturizer.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="story">
-    <div class="container">
-      <h2>Founder’s 9-Year Acne Journey</h2>
-      <p>Auravenus Care began after a 9-year personal struggle with persistent acne—trying harsh products that either irritated the skin or fell short on real results. The goal was to create a straightforward, dependable anti-acne serum focused on clarity and skin comfort.</p>
-      <div class="grid-4" style="margin-top: 20px;">
-        <div class="card"><img src="story-1.png" alt="Early acne struggles" /><p>Years of trial and frustration with harsh routines.</p></div>
-        <div class="card"><img src="story-2.png" alt="Researching ingredients" /><p>Learning how BHA and gentle actives work together.</p></div>
-        <div class="card"><img src="story-3.png" alt="Testing formulations" /><p>Refining texture, balance, and daily comfort.</p></div>
-        <div class="card"><img src="story-4.png" alt="Launching Auravenus Care" /><p>Bringing Auravenus Care to everyday skincare routines.</p></div>
-      </div>
-    </div>
-  </section>
+        <div class="grid-4">
+          <div class="card">
+            <img src="image_36bae2.png" alt="Auravenus Care 9 years skin journey" />
+            <h3>9 Years of Acne</h3>
+            <p>It started with a skin problem that lasted for 9 years and the wish for a real solution.</p>
+          </div>
+          <div class="card">
+            <img src="image_36bb3a.png" alt="What if skincare could be created differently" />
+            <h3>Created Differently</h3>
+            <p>“What if skincare could be created differently?”—built around real skin concerns and scientifically selected ingredients.</p>
+          </div>
+          <div class="card">
+            <img src="image_36bde3.png" alt="Why we started Auravenus Care with Pharmaceutics" />
+            <h3>Pharmaceutics &amp; Purpose</h3>
+            <p>Guided by Pharmaceutics knowledge to create skincare people can genuinely believe in.</p>
+          </div>
+          <div class="card">
+            <img src="image_36be09.png" alt="Auravenus Care science and founder purpose" />
+            <h3>Science &amp; Care</h3>
+            <p>Rooted in personal struggle and guided by a scientific approach to skincare.</p>
+          </div>
+        </div>
 
-  <section id="reviews">
-    <div class="container">
-      <h2>Customer Reviews (4.8★ on Amazon)</h2>
-      <div class="grid-3">
-        <div class="card">
-          <img src="review-1.jpg" alt="Customer review 1" />
-          <h3>“Helped calm my breakouts”</h3>
-          <p>Lightweight texture, absorbs quickly, and keeps oiliness in check without drying out my cheeks.</p>
-        </div>
-        <div class="card">
-          <img src="review-2.jpg" alt="Customer review 2" />
-          <h3>“Noticeably smoother pores”</h3>
-          <p>Using it in my PM routine made a visible difference in congestion and rough texture.</p>
-        </div>
-        <div class="card">
-          <img src="review-3.jpg" alt="Customer review 3" />
-          <h3>“Great value at ₹479”</h3>
-          <p>Clean feel on the skin and easy to layer under moisturizer and sunscreen.</p>
+        <div class="card" style="margin-top: 20px; max-width: 560px;">
+          <img src="image_36be28.png" alt="Personal experience with a purpose for everyone" />
+          <h3>Personal. Purpose for Everyone.</h3>
+          <p>Founded on experience. Built with purpose. Scientifically selected ingredients. Built on transparency.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <span class="eyebrow">Real Experiences</span>
+        <h2>Real Before &amp; After Photos &amp; Customer Highlights</h2>
+
+        <div class="card" style="margin-bottom: 22px;">
+          <img src="WhatsApp Image 2026-12-08 at 2.26.51 PM.jpeg" alt="Real before and after skin results" />
+          <h3>Real Skin. Real Results.</h3>
+          <p>Before and after comparison showing calmer, smoother-looking skin texture.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.51 PM.jpeg" alt="Review targeting all 4 acne triggers" />
+            <h3>“Targets All 4 Acne Triggers”</h3>
+            <p>Helps with active acne, blackheads, excess oil, and marks while leaving skin feeling clean without tightness.</p>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.50 PM (1).jpeg" alt="Review oil and blackheads reduced" />
+            <h3>“Oil &amp; Blackheads Look Reduced”</h3>
+            <p>Consistent use makes blackheads look less noticeable, leaves skin less oily, and supports a more even tone.</p>
+          </div>
+          <div class="card">
+            <img src="WhatsApp Image 2026-12-08 at 2.52.50 PM.jpeg" alt="Review acne marks lighter in 3 weeks" />
+            <h3>“Acne Marks Lighter in 3 Weeks”</h3>
+            <p>Regular application helps acne marks look lighter and leaves skin looking clearer and more even.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future-lab">
+      <div class="container">
+        <div class="nano-box">
+          <span class="eyebrow">Current Lineup &amp; Future Vision</span>
+          <h2 style="margin-top: 10px;">Currently 1 Live Product • Future Innovative Nanotechnology Skincare</h2>
+          <p>Right now, <strong>AuraVenus Care 2% Salicylic Acid Advanced Anti Acne Serum (30 ml)</strong> is our only live product. As we add new products in the future, we will focus on innovative formulations built around <strong>nanotechnology</strong>.</p>
+          <div class="cta-group" style="margin-bottom: 0;">
+            <a class="btn btn-dark" href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">Order on Amazon</a>
+            <a class="btn btn-outline" href="mailto:contact@auravenuscares.com">Contact Auravenus Care</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+    <div class="container" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
       <div>
         <strong>AURAVENUS CARE</strong><br />
-        Contact: <a href="mailto:contact@auravenuscares.com">contact@auravenuscares.com</a><br />
+        Email: <a href="mailto:contact@auravenuscares.com">contact@auravenuscares.com</a><br />
         Amazon: <a href="https://amzn.in/d/087zei3Q" target="_blank" rel="noopener">amzn.in/d/087zei3Q</a>
       </div>
-      <div>© 2026 Auravenus Care. All rights reserved.</div>
+      <div>
+        Current Flagship Product: 2% Salicylic Acid Advanced Anti-Acne Serum (₹479)<br />
+        © 2026 Auravenus Care. All rights reserved.
+      </div>
     </div>
   </footer>
 
-  <div class="bag-bar" id="bagBar">Order Bag: 0 item(s) — ₹0</div>
+  <div class="bag-widget" id="bagWidget">Bag: 0 item(s) — ₹0</div>
 
   <script>
-    let bagCount = 0;
-    const unitPrice = 479;
+    let count = 0;
+    const price = 479;
     function addToBag() {
-      bagCount += 1;
-      document.getElementById("bagBar").textContent =
-        `Order Bag: ${bagCount} item(s) — ₹${bagCount * unitPrice}`;
+      count += 1;
+      document.getElementById("bagWidget").textContent =
+        `Bag: ${count} item(s) — ₹${count * price}`;
     }
   </script>
 </body>
